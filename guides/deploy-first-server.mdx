@@ -1,0 +1,289 @@
+---
+title: "Deploy Your First Server"
+description: "End-to-end guide: pick a plan, create an order, monitor provisioning, and verify deployment."
+---
+
+This guide walks through the complete process of deploying a bare metal server from scratch.
+
+<Steps>
+
+### Browse available plans
+
+Find the right server configuration for your workload:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/plans \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.serverside.com/v1/services/baremetal/plans",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+plans = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  "https://api.serverside.com/v1/services/baremetal/plans",
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const plans = await response.json();
+```
+</CodeGroup>
+
+Each plan lists CPU, memory, storage, bandwidth, and hourly pricing. Pick the `id` and a `datacenter_id` where it's available.
+
+### Place an order
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/billing/orders \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "plan_id": "plan-uuid",
+    "datacenter_id": "datacenter-uuid",
+    "hostname": "web-prod-01",
+    "quantity": 1
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    "https://api.serverside.com/v1/billing/orders",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "plan_id": "plan-uuid",
+        "datacenter_id": "datacenter-uuid",
+        "hostname": "web-prod-01",
+        "quantity": 1
+    }
+)
+order = response.json()
+```
+
+```javascript Node.js
+const response = await fetch("https://api.serverside.com/v1/billing/orders", {
+  method: "POST",
+  headers: {
+    "X-API-KEY": "your-api-key-here",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    plan_id: "plan-uuid",
+    datacenter_id: "datacenter-uuid",
+    hostname: "web-prod-01",
+    quantity: 1
+  })
+});
+const order = await response.json();
+```
+</CodeGroup>
+
+### Monitor the order
+
+Track your order's status:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/billing/orders/{orderId} \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/billing/orders/{order_id}",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+order = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/billing/orders/${orderId}`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const order = await response.json();
+```
+</CodeGroup>
+
+Once the order is fulfilled, the server appears in your bare metal services list.
+
+### Find your new server
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.serverside.com/v1/services/baremetal",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+services = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  "https://api.serverside.com/v1/services/baremetal",
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const services = await response.json();
+```
+</CodeGroup>
+
+### Check server status
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/status \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/status",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+status = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/status`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const status = await response.json();
+```
+</CodeGroup>
+
+### Deploy an operating system
+
+List available images:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/operations/deploy/images \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/operations/deploy/images",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+images = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/operations/deploy/images`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const images = await response.json();
+```
+</CodeGroup>
+
+Deploy your chosen image:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/services/baremetal/{id}/operations/deploy \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "image_id": "image-uuid",
+    "hostname": "web-prod-01"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/operations/deploy",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "image_id": "image-uuid",
+        "hostname": "web-prod-01"
+    }
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/operations/deploy`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      image_id: "image-uuid",
+      hostname: "web-prod-01"
+    })
+  }
+);
+```
+</CodeGroup>
+
+### Verify deployment
+
+Check the service status again to confirm the OS is deployed and the server is active. You can also check the activity log:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/activity \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/activity",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+activity = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/activity`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const activity = await response.json();
+```
+</CodeGroup>
+
+</Steps>
+
+## Next Steps
+
+- [Configure a firewall](/guides/configuring-firewalls) to secure your server
+- [Set up a virtual network](/guides/setting-up-virtual-networks) for private connectivity
+- [Manage power and remote access](/guides/power-and-remote-access)

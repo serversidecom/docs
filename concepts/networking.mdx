@@ -1,0 +1,64 @@
+---
+title: "Networking"
+description: "Virtual networks, firewalls, IP management, and DNS on Serverside.com."
+---
+
+Serverside.com provides comprehensive networking capabilities for your bare metal infrastructure.
+
+## Virtual Networks
+
+Virtual Networks give your bare metal servers a single, flat Layer 2 domain that spans every Serverside.com datacenter. Powered by a VXLAN/EVPN backbone, your servers communicate as if they were on the same switch — regardless of physical location.
+
+Virtual networks can be **public** or **private**:
+
+- **Public virtual networks** receive IPv4 and IPv6 prefixes, giving your servers publicly routable addresses
+- **Private virtual networks** extend a seamless Layer 2 segment across datacenters, so your servers can communicate over private IPs with no gateways, no tunnels to manage, and no public internet exposure
+
+Use virtual networks for:
+
+- Spanning clusters across regions with direct Layer 2 reachability
+- Multi-datacenter private networks without VPN overhead
+- Public-facing services with dedicated IP prefixes
+- Isolated environments (production, staging, dev) on separate network segments
+
+Virtual networks are assigned to bare metal servers as native or tagged VLANs, so a single server can participate in multiple virtual networks simultaneously.
+
+**Key operations:**
+- Create virtual networks in available datacenters
+- Assign and unassign services to virtual networks (delivered as tagged VLANs)
+- Manage IPv4 and IPv6 prefixes on public virtual networks
+
+See the [Setting Up Virtual Networks guide](/guides/setting-up-virtual-networks) for a walkthrough.
+
+## IP Address Management
+
+### IPv4
+
+Manage IPv4 addresses within your virtual network prefixes:
+
+- **Reserve** addresses from your prefix pool
+- **Assign** reserved addresses to bare metal services
+- **Release** addresses back to the pool
+- **Reverse DNS** — Set and delete rDNS (PTR) records for your IPs
+
+### IPv6
+
+IPv6 works similarly with reserve, assign, and release operations on your v6 prefixes.
+
+See the [Managing IP Addresses guide](/guides/managing-ip-addresses) for examples.
+
+## IP Blocks
+
+Order additional IP blocks for your organization. IP blocks provide dedicated public IP address ranges. Use `POST /v1/networking/ip-blocks` to create a new hourly-billed IP block, and browse available options with the IP block plans endpoints.
+
+## Firewalls
+
+Serverside.com provides stateful firewalls that you manage via the API:
+
+1. **Create a firewall group** — A named collection of rules
+2. **Add rules** — Define allow/deny rules with protocol, port, and CIDR filters
+3. **Assign to IPs** — Apply the firewall group to specific IP addresses
+
+Firewalls support both inbound and outbound rules with full protocol and port range control.
+
+See the [Configuring Firewalls guide](/guides/configuring-firewalls) for step-by-step instructions.

@@ -1,68 +1,260 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Serverside.com",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#2BB8F9",
+    "light": "#2BB8F9",
+    "dark": "#1D2A5C"
   },
   "favicon": "/favicon.svg",
+  "openapi": ["/openapi.json"],
   "navigation": {
     "tabs": [
       {
         "tab": "Guides",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Getting Started",
             "pages": [
               "index",
               "quickstart",
-              "development"
+              "authentication",
+              "api-conventions"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/baremetal-services",
+              "concepts/networking",
+              "concepts/billing"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Guides",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "guides/deploy-first-server",
+              "guides/power-and-remote-access",
+              "guides/configuring-firewalls",
+              "guides/custom-ipxe",
+              "guides/managing-ip-addresses",
+              "guides/setting-up-virtual-networks"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "API Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Overview",
             "pages": [
               "api-reference/introduction"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Bare Metal",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              {
+                "group": "Servers",
+                "pages": [
+                  "api-reference/baremetal/list",
+                  "api-reference/baremetal/create",
+                  "api-reference/baremetal/get",
+                  "api-reference/baremetal/get-new",
+                  "api-reference/baremetal/update",
+                  "api-reference/baremetal/get-status",
+                  "api-reference/baremetal/lock",
+                  "api-reference/baremetal/unlock",
+                  "api-reference/baremetal/get-spns"
+                ]
+              },
+              {
+                "group": "Power",
+                "pages": [
+                  "api-reference/baremetal-power/get-power-status",
+                  "api-reference/baremetal-power/power-action",
+                  "api-reference/baremetal-power/reset-bmc",
+                  "api-reference/baremetal-power/psu-health",
+                  "api-reference/baremetal-power/thermals",
+                  "api-reference/baremetal-power/power-metrics"
+                ]
+              },
+              {
+                "group": "Operations",
+                "pages": [
+                  "api-reference/baremetal-operations/list-images",
+                  "api-reference/baremetal-operations/deploy",
+                  "api-reference/baremetal-operations/cancel-deploy"
+                ]
+              },
+              {
+                "group": "Remote Access",
+                "pages": [
+                  "api-reference/baremetal-remote-access/create-kvm",
+                  "api-reference/baremetal-remote-access/close-kvm",
+                  "api-reference/baremetal-remote-access/list-kvm",
+                  "api-reference/baremetal-remote-access/mount-virtual-media",
+                  "api-reference/baremetal-remote-access/eject-virtual-media",
+                  "api-reference/baremetal-remote-access/list-virtual-media"
+                ]
+              },
+              {
+                "group": "ISO",
+                "pages": [
+                  "api-reference/baremetal-iso/list",
+                  "api-reference/baremetal-iso/upload",
+                  "api-reference/baremetal-iso/complete-upload",
+                  "api-reference/baremetal-iso/delete"
+                ]
+              },
+              {
+                "group": "iPXE",
+                "pages": [
+                  "api-reference/baremetal-ipxe/get",
+                  "api-reference/baremetal-ipxe/update",
+                  "api-reference/baremetal-ipxe/delete"
+                ]
+              },
+              {
+                "group": "Activity",
+                "pages": [
+                  "api-reference/baremetal-activity/list"
+                ]
+              },
+              {
+                "group": "Networking",
+                "pages": [
+                  "api-reference/baremetal-networking/create-logical-interface",
+                  "api-reference/baremetal-networking/delete-logical-interface",
+                  "api-reference/baremetal-networking/get-capabilities",
+                  "api-reference/baremetal-networking/security-scan"
+                ]
+              },
+              {
+                "group": "Stats",
+                "pages": [
+                  "api-reference/baremetal-stats/bandwidth",
+                  "api-reference/baremetal-stats/daily-bandwidth"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Billing",
+            "pages": [
+              {
+                "group": "Orders",
+                "pages": [
+                  "api-reference/orders/list",
+                  "api-reference/orders/create",
+                  "api-reference/orders/get"
+                ]
+              },
+              {
+                "group": "Subscriptions",
+                "pages": [
+                  "api-reference/subscriptions/list",
+                  "api-reference/subscriptions/get",
+                  "api-reference/subscriptions/get-from-provisioned",
+                  "api-reference/subscriptions/request-cancellation"
+                ]
+              },
+              {
+                "group": "Invoices",
+                "pages": [
+                  "api-reference/invoices/list",
+                  "api-reference/invoices/get",
+                  "api-reference/invoices/download-pdf"
+                ]
+              },
+              {
+                "group": "Usage",
+                "pages": [
+                  "api-reference/usage/get"
+                ]
+              },
+              {
+                "group": "Plans",
+                "pages": [
+                  "api-reference/plans/list-baremetal",
+                  "api-reference/plans/get-baremetal",
+                  "api-reference/plans/list-ip-block",
+                  "api-reference/plans/get-ip-block"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Networking",
+            "pages": [
+              {
+                "group": "Virtual Networks",
+                "pages": [
+                  "api-reference/spns/list",
+                  "api-reference/spns/create",
+                  "api-reference/spns/get",
+                  "api-reference/spns/update",
+                  "api-reference/spns/delete",
+                  "api-reference/spns/available-datacenters",
+                  "api-reference/spns/assign-service",
+                  "api-reference/spns/unassign-service"
+                ]
+              },
+              {
+                "group": "IP Blocks",
+                "pages": [
+                  "api-reference/ip-blocks/create"
+                ]
+              },
+              {
+                "group": "Firewalls",
+                "pages": [
+                  "api-reference/firewalls/list-groups",
+                  "api-reference/firewalls/create-group",
+                  "api-reference/firewalls/get-group",
+                  "api-reference/firewalls/update-group",
+                  "api-reference/firewalls/delete-group",
+                  "api-reference/firewalls/list-rules",
+                  "api-reference/firewalls/create-rule",
+                  "api-reference/firewalls/get-rule",
+                  "api-reference/firewalls/update-rule",
+                  "api-reference/firewalls/delete-rule",
+                  "api-reference/firewalls/create-assignment",
+                  "api-reference/firewalls/delete-assignment"
+                ]
+              },
+              {
+                "group": "IPv4",
+                "pages": [
+                  "api-reference/ipv4/get-prefix",
+                  "api-reference/ipv4/reserve-addresses",
+                  "api-reference/ipv4/assign-to-service",
+                  "api-reference/ipv4/release-address",
+                  "api-reference/ipv4/set-rdns",
+                  "api-reference/ipv4/delete-rdns"
+                ]
+              },
+              {
+                "group": "IPv6",
+                "pages": [
+                  "api-reference/ipv6/reserve",
+                  "api-reference/ipv6/assign-to-service",
+                  "api-reference/ipv6/release"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Organization",
+            "pages": [
+              {
+                "group": "Activity",
+                "pages": [
+                  "api-reference/activity/list"
+                ]
+              }
             ]
           }
         ]
@@ -71,14 +263,14 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "API Reference",
+          "href": "/api-reference/introduction",
+          "icon": "terminal"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "Status",
+          "href": "https://status.serverside.com",
+          "icon": "signal-bars"
         }
       ]
     }
@@ -91,32 +283,28 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "mailto:support@serverside.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "href": "https://app.serverside.com"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor"
+    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/serversidecom",
+      "github": "https://github.com/serversidecom"
     }
   }
 }

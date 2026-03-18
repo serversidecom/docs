@@ -1,0 +1,78 @@
+---
+title: "Authentication"
+description: "How to authenticate with the Serverside.com API using API keys."
+---
+
+All API requests require an API key passed via the `X-API-KEY` header. Your API key is scoped to an organization and carries embedded claims — you do not need to pass an organization ID separately.
+
+## Creating an API Key
+
+1. Log in to the [Serverside.com dashboard](https://app.serverside.com)
+2. Navigate to **Organization > API Keys**
+3. Click **Create API Key**
+4. Give it a name and select the permissions you need
+5. Copy the key — it will only be shown once
+
+## Making Authenticated Requests
+
+Include your API key in the `X-API-KEY` header on every request:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.serverside.com/v1/services/baremetal",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+print(response.json())
+```
+
+```javascript Node.js
+const response = await fetch("https://api.serverside.com/v1/services/baremetal", {
+  headers: { "X-API-KEY": "your-api-key-here" }
+});
+const data = await response.json();
+```
+</CodeGroup>
+
+## IP Allowlisting
+
+You can restrict API key usage to specific IP addresses for additional security. When IP allowlisting is configured, requests from non-allowed IPs will be rejected with a `403 Forbidden` response.
+
+Manage allowed IPs via the dashboard or the API:
+
+- `POST /v1/organization/apikey/{id}/allowed-ips` — Add an allowed IP
+- `DELETE /v1/organization/apikey/{id}/allowed-ips/{ipAddress}` — Remove an allowed IP
+
+## Permissions
+
+API keys use a permission model. When creating a key, assign only the permissions it needs. Available permissions include:
+
+| Permission | Description |
+|-----------|-------------|
+| `baremetal.read` | View bare metal services |
+| `baremetal.create` | Create and deploy servers |
+| `baremetal.update` | Update server settings, power actions |
+| `baremetal.delete` | Delete/cancel services |
+| `networking.firewall.manage` | Manage firewall groups and rules |
+| `networking.spn.manage` | Manage service provider networks |
+| `networking.ip.manage` | Reserve, assign, and release IPs |
+| `billing.orders.read` | View orders |
+| `billing.orders.create` | Create new orders |
+| `billing.subscriptions.read` | View subscriptions |
+| `billing.invoices.read` | View and download invoices |
+| `billing.invoices.pay` | Pay invoices |
+| `billing.usage.read` | View current usage |
+
+## Error Responses
+
+| Status Code | Meaning |
+|------------|---------|
+| `401 Unauthorized` | Missing or invalid API key |
+| `403 Forbidden` | Valid key but insufficient permissions, or IP not in allowlist |

@@ -1,0 +1,410 @@
+---
+title: "Configuring Firewalls"
+description: "Create firewall groups, add rules, and assign them to IP addresses."
+---
+
+Serverside.com firewalls let you control inbound and outbound traffic to your servers. Firewalls are managed through groups, rules, and assignments.
+
+<Steps>
+
+### Create a firewall group
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/firewall/groups \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "web-servers"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    "https://api.serverside.com/v1/networking/firewall/groups",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"name": "web-servers"}
+)
+group = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  "https://api.serverside.com/v1/networking/firewall/groups",
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name: "web-servers" })
+  }
+);
+const group = await response.json();
+```
+</CodeGroup>
+
+Note the group `id` from the response.
+
+### Add rules
+
+Allow inbound HTTP and HTTPS traffic:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/firewall/groups/{id}/rules \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "direction": "inbound",
+    "protocol": "tcp",
+    "port_range_start": 80,
+    "port_range_end": 80,
+    "source_cidr": "0.0.0.0/0",
+    "action": "allow"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/rules",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "direction": "inbound",
+        "protocol": "tcp",
+        "port_range_start": 80,
+        "port_range_end": 80,
+        "source_cidr": "0.0.0.0/0",
+        "action": "allow"
+    }
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/rules`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      direction: "inbound",
+      protocol: "tcp",
+      port_range_start: 80,
+      port_range_end: 80,
+      source_cidr: "0.0.0.0/0",
+      action: "allow"
+    })
+  }
+);
+```
+</CodeGroup>
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/firewall/groups/{id}/rules \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "direction": "inbound",
+    "protocol": "tcp",
+    "port_range_start": 443,
+    "port_range_end": 443,
+    "source_cidr": "0.0.0.0/0",
+    "action": "allow"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/rules",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "direction": "inbound",
+        "protocol": "tcp",
+        "port_range_start": 443,
+        "port_range_end": 443,
+        "source_cidr": "0.0.0.0/0",
+        "action": "allow"
+    }
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/rules`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      direction: "inbound",
+      protocol: "tcp",
+      port_range_start: 443,
+      port_range_end: 443,
+      source_cidr: "0.0.0.0/0",
+      action: "allow"
+    })
+  }
+);
+```
+</CodeGroup>
+
+Allow SSH from a specific IP:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/firewall/groups/{id}/rules \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "direction": "inbound",
+    "protocol": "tcp",
+    "port_range_start": 22,
+    "port_range_end": 22,
+    "source_cidr": "203.0.113.10/32",
+    "action": "allow"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/rules",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "direction": "inbound",
+        "protocol": "tcp",
+        "port_range_start": 22,
+        "port_range_end": 22,
+        "source_cidr": "203.0.113.10/32",
+        "action": "allow"
+    }
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/rules`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      direction: "inbound",
+      protocol: "tcp",
+      port_range_start: 22,
+      port_range_end: 22,
+      source_cidr: "203.0.113.10/32",
+      action: "allow"
+    })
+  }
+);
+```
+</CodeGroup>
+
+### Assign to an IP address
+
+Apply the firewall group to one of your server's IP addresses:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/firewall/groups/{id}/assignments \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ip_address": "198.51.100.5"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/assignments",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"ip_address": "198.51.100.5"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/assignments`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ ip_address: "198.51.100.5" })
+  }
+);
+```
+</CodeGroup>
+
+</Steps>
+
+## Managing Rules
+
+List all rules in a group:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/networking/firewall/groups/{id}/rules \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/rules",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+rules = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/rules`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const rules = await response.json();
+```
+</CodeGroup>
+
+Update a rule:
+
+<CodeGroup>
+```bash cURL
+curl -X PATCH https://api.serverside.com/v1/networking/firewall/groups/{id}/rules/{ruleId} \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "source_cidr": "203.0.113.0/24"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.patch(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/rules/{rule_id}",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"source_cidr": "203.0.113.0/24"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/rules/${ruleId}`,
+  {
+    method: "PATCH",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ source_cidr: "203.0.113.0/24" })
+  }
+);
+```
+</CodeGroup>
+
+Delete a rule:
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/networking/firewall/groups/{id}/rules/{ruleId} \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/rules/{rule_id}",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/rules/${ruleId}`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+## Removing Assignments
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/networking/firewall/groups/{id}/assignments \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ip_address": "198.51.100.5"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/networking/firewall/groups/{group_id}/assignments",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"ip_address": "198.51.100.5"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/firewall/groups/${groupId}/assignments`,
+  {
+    method: "DELETE",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ ip_address: "198.51.100.5" })
+  }
+);
+```
+</CodeGroup>

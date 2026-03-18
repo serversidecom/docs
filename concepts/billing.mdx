@@ -1,0 +1,52 @@
+---
+title: "Billing"
+description: "Billing models, subscriptions, invoices, and usage tracking on Serverside.com."
+---
+
+Serverside.com supports two billing models:
+
+- **Hourly** — Pay by the hour with no commitment. Usage is metered and billed at the end of each billing cycle.
+- **Reservation** — Commit to a term for lower rates. Available terms: monthly, quarterly, semi-annually, or annually.
+
+Choose hourly for flexibility or reservation-based for predictable costs on long-running infrastructure.
+
+## Subscriptions
+
+Each active service has an associated subscription that tracks its billing state, term, and any item upgrades or add-ons.
+
+- **List subscriptions** — `GET /v1/billing/subscriptions`
+- **View details** — `GET /v1/billing/subscriptions/{id}`
+- **Request cancellation** — `POST /v1/billing/subscriptions/{id}/request-cancellation`
+
+Cancellations take effect at the end of the current billing cycle or reservation term.
+
+## Invoices
+
+Invoices are generated at the end of each billing cycle:
+
+- **List invoices** — `GET /v1/billing/invoices`
+- **View details** — `GET /v1/billing/invoices/{id}`
+- **Download PDF** — `GET /v1/billing/invoices/{id}/pdf`
+
+## Usage
+
+View your current unbilled usage across all active services:
+
+```
+GET /v1/billing/usage
+```
+
+This returns a breakdown of current-cycle usage that will appear on your next invoice.
+
+## Payment Methods
+
+Payment methods are managed in the dashboard under **Billing > Billing Settings**. Serverside.com supports recurring payment methods (credit/debit cards) as well as one-time payment methods such as iDEAL.
+
+## Plans
+
+Browse available plans before creating a service:
+
+- **Bare metal plans** — `GET /v1/services/baremetal/plans`
+- **IP block plans** — `GET /v1/services/ip-blocks/plans`
+
+Each plan includes specifications (CPU, RAM, storage, bandwidth), pricing for both hourly and reservation terms, and datacenter availability.

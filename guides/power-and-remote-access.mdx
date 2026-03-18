@@ -1,0 +1,370 @@
+---
+title: "Power & Remote Access"
+description: "Control server power states, access KVM console, and manage virtual media."
+---
+
+## Power Actions
+
+Get the current power state of your server:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/power \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/power",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+power_state = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/power`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const powerState = await response.json();
+```
+</CodeGroup>
+
+Perform a power action (on, off, reboot, etc.):
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/services/baremetal/{id}/power \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "action": "reboot"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/power",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"action": "reboot"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/power`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ action: "reboot" })
+  }
+);
+```
+</CodeGroup>
+
+## BMC Reset
+
+If the server's BMC (baseboard management controller) becomes unresponsive, reset it:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/services/baremetal/{id}/bmc/reset \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/bmc/reset",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/bmc/reset`,
+  {
+    method: "POST",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+## Monitoring
+
+### Power Metrics
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/power/metrics \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/power/metrics",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+metrics = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/power/metrics`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const metrics = await response.json();
+```
+</CodeGroup>
+
+### Thermal Data
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/thermals \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/thermals",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+thermals = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/thermals`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const thermals = await response.json();
+```
+</CodeGroup>
+
+### PSU Health
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/power/psu/health \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/power/psu/health",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+psu_health = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/power/psu/health`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const psuHealth = await response.json();
+```
+</CodeGroup>
+
+## KVM Console
+
+Open a remote KVM (keyboard/video/mouse) session for interactive console access:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/services/baremetal/{id}/ikvm \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/ikvm",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+session = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/ikvm`,
+  {
+    method: "POST",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+const session = await response.json();
+```
+</CodeGroup>
+
+List active KVM sessions:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/ikvm/list \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/ikvm/list",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+sessions = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/ikvm/list`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const sessions = await response.json();
+```
+</CodeGroup>
+
+Close a KVM session when done:
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/services/baremetal/{id}/ikvm \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/ikvm",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/ikvm`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+## Virtual Media
+
+Mount an ISO or other media remotely for OS installation or recovery:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/services/baremetal/{id}/virtual-media/mount \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://example.com/my-image.iso"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/virtual-media/mount",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"url": "https://example.com/my-image.iso"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/virtual-media/mount`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ url: "https://example.com/my-image.iso" })
+  }
+);
+```
+</CodeGroup>
+
+List mounted virtual media:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/virtual-media/mounts \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/virtual-media/mounts",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+mounts = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/virtual-media/mounts`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const mounts = await response.json();
+```
+</CodeGroup>
+
+Eject mounted media:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/services/baremetal/{id}/virtual-media/eject/{index} \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/virtual-media/eject/{index}",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/virtual-media/eject/${index}`,
+  {
+    method: "POST",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>

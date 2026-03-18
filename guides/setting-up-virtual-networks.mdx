@@ -1,0 +1,274 @@
+---
+title: "Setting Up Virtual Networks"
+description: "Create virtual networks and connect your bare metal servers."
+---
+
+Virtual Networks give your servers a single Layer 2 domain that spans every Serverside.com datacenter — your servers communicate as if they were on the same switch, regardless of physical location. Create public networks for routable IPv4/IPv6 prefixes, or private networks for isolated inter-datacenter connectivity with no VPN overhead.
+
+<Steps>
+
+### Check available datacenters
+
+See which datacenters support virtual networks:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/networking/spn/available-datacenters \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.serverside.com/v1/networking/spn/available-datacenters",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+datacenters = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  "https://api.serverside.com/v1/networking/spn/available-datacenters",
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const datacenters = await response.json();
+```
+</CodeGroup>
+
+### Create a virtual network
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "production-network",
+    "datacenter_id": "datacenter-uuid"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    "https://api.serverside.com/v1/networking/spn",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "name": "production-network",
+        "datacenter_id": "datacenter-uuid"
+    }
+)
+network = response.json()
+```
+
+```javascript Node.js
+const response = await fetch("https://api.serverside.com/v1/networking/spn", {
+  method: "POST",
+  headers: {
+    "X-API-KEY": "your-api-key-here",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    name: "production-network",
+    datacenter_id: "datacenter-uuid"
+  })
+});
+const network = await response.json();
+```
+</CodeGroup>
+
+Note the virtual network `id` from the response.
+
+### Assign servers
+
+Connect a bare metal server to the virtual network:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn/{id}/services/assign \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "service_id": "service-uuid"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/services/assign",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"service_id": "service-uuid"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/services/assign`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ service_id: "service-uuid" })
+  }
+);
+```
+</CodeGroup>
+
+Repeat for each server you want on the network.
+
+### Configure IP addresses
+
+Once servers are assigned, reserve and assign private IP addresses from the virtual network's prefix. See [Managing IP Addresses](/guides/managing-ip-addresses) for details.
+
+</Steps>
+
+## Managing Virtual Networks
+
+### List your virtual networks
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/networking/spn \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.serverside.com/v1/networking/spn",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+networks = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  "https://api.serverside.com/v1/networking/spn",
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const networks = await response.json();
+```
+</CodeGroup>
+
+### Update a virtual network
+
+<CodeGroup>
+```bash cURL
+curl -X PUT https://api.serverside.com/v1/networking/spn/{id} \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "staging-network"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.put(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"name": "staging-network"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}`,
+  {
+    method: "PUT",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name: "staging-network" })
+  }
+);
+```
+</CodeGroup>
+
+### Unassign a server
+
+<CodeGroup>
+```bash cURL
+curl -X PUT https://api.serverside.com/v1/networking/spn/{id}/services/unassign \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "service_id": "service-uuid"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.put(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/services/unassign",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"service_id": "service-uuid"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/services/unassign`,
+  {
+    method: "PUT",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ service_id: "service-uuid" })
+  }
+);
+```
+</CodeGroup>
+
+### Delete a virtual network
+
+Remove the virtual network once all servers are unassigned:
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/networking/spn/{id} \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>

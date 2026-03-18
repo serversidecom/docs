@@ -1,0 +1,115 @@
+---
+title: "API Conventions"
+description: "Response format, pagination, error handling, and other API conventions."
+---
+
+## Base URL
+
+All API requests should be made to:
+
+```
+https://api.serverside.com
+```
+
+## Response Envelope
+
+All responses are wrapped in a standard `ServiceResponse` envelope:
+
+```json
+{
+  "success": true,
+  "data": { ... },
+  "pagination": {
+    "totalRecords": 100,
+    "currentPage": 1,
+    "pageSize": 25,
+    "totalPages": 4
+  },
+  "message": null,
+  "code": null,
+  "errors": null,
+  "traceId": "abc-123"
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | boolean | Whether the request succeeded |
+| `data` | object or array | The response payload |
+| `pagination` | object or null | Pagination metadata (list endpoints only) |
+| `message` | string or null | Human-readable message (typically on errors) |
+| `code` | string or null | Machine-readable error code |
+| `errors` | array or null | Validation error details |
+| `traceId` | string or null | Request trace ID for support |
+
+## Pagination
+
+List endpoints support pagination via query parameters:
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `page` | integer | `1` | Page number (starts at 1) |
+| `pageSize` | integer | `25` | Items per page (max 1000) |
+| `search` | string | — | Search filter |
+| `sortColumn` | string | — | Column to sort by |
+| `ascending` | boolean | — | Sort direction |
+
+## Naming Convention
+
+All query parameters and request/response body fields use **camelCase**.
+
+## Error Handling
+
+Error responses include a `code` field for programmatic handling:
+
+| Code | HTTP Status | Description |
+|------|------------|-------------|
+| `ENTITY_NOT_FOUND` | 404 | The requested resource does not exist |
+| `ENTITY_ALREADY_EXISTS` | 409 | A resource with the same identifier already exists |
+| `VALIDATION_ERROR` | 400 | Request validation failed |
+
+Example error response:
+
+```json
+{
+  "success": false,
+  "data": null,
+  "pagination": null,
+  "message": "Service not found",
+  "code": "ENTITY_NOT_FOUND",
+  "errors": null,
+  "traceId": "abc-123"
+}
+```
+
+Validation errors include a detailed `errors` array:
+
+```json
+{
+  "success": false,
+  "data": null,
+  "pagination": null,
+  "message": "Validation failed",
+  "code": "VALIDATION_ERROR",
+  "errors": [
+    {
+      "field": "hostname",
+      "message": "Hostname is required"
+    }
+  ],
+  "traceId": "abc-123"
+}
+```
+
+## HTTP Status Codes
+
+| Status | Meaning |
+|--------|---------|
+| `200` | Success |
+| `201` | Created |
+| `400` | Bad request / validation error |
+| `401` | Unauthorized — missing or invalid API key |
+| `403` | Forbidden — insufficient permissions |
+| `404` | Resource not found |
+| `409` | Conflict |
+| `500` | Internal server error |

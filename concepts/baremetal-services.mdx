@@ -1,0 +1,71 @@
+---
+title: "Bare Metal Services"
+description: "Understanding the bare metal server lifecycle, power management, and operations."
+---
+
+Bare metal servers on Serverside.com are dedicated physical machines with full root access. Unlike virtual machines, you get the entire server — no noisy neighbors, no hypervisor overhead.
+
+## Service Lifecycle
+
+No order forms or manual provisioning — create a bare metal server in a single API call. The service goes through these stages:
+
+1. **Create** — A single `POST /v1/services/baremetal` call selects the plan, datacenter, and configuration. Hardware is allocated and default networking is configured automatically.
+2. **Deploy** — An operating system is installed (or you boot from iPXE)
+3. **Active** — The server is running and accessible
+4. **Cancellation** — You request cancellation; the subscription ends at the billing cycle
+
+## Power Management
+
+Control your server's power state via the API:
+
+- **Power on/off** — Start or stop the server
+- **Reboot** — Graceful or forced restart
+- **BMC reset** — Reset the baseboard management controller
+
+We also expose hardware observability data for full transparency:
+
+- **Power metrics** — Real-time power consumption
+- **Thermal data** — CPU and system temperatures
+- **PSU health** — Power supply unit status
+
+See the [Power & Remote Access guide](/guides/power-and-remote-access) for examples.
+
+## OS Deployment
+
+Deploy operating systems from the Serverside.com image library or bring your own:
+
+- **Standard images** — Pre-built OS images (Ubuntu, Debian, Rocky, etc.)
+- **Custom ISO** — Upload and boot from your own ISO files
+- **iPXE** — Set a custom iPXE boot script for network-based installations
+
+Use `GET /v1/services/baremetal/{id}/operations/deploy/images` to list available images, then `POST /v1/services/baremetal/{id}/operations/deploy` to start a deployment.
+
+## Service Locking
+
+Lock a service to prevent accidental changes or cancellation:
+
+- `PUT /v1/services/baremetal/{id}/lock` — Lock the service
+- `PUT /v1/services/baremetal/{id}/unlock` — Unlock the service
+
+A locked service cannot be modified, redeployed, or cancelled until unlocked.
+
+## Remote Access
+
+Access your server's console and manage boot media remotely:
+
+- **KVM (iKVM)** — Interactive console access via browser
+- **Virtual Media** — Mount ISO images remotely for installation or recovery
+
+## Networking
+
+Each bare metal server can be connected to Virtual Networks for private networking across datacenters via the Serverside.com global backbone. View a server's network capabilities and configure logical interfaces via the networking endpoints.
+
+## Activity Log
+
+Track all actions performed on a service with the activity endpoint:
+
+```
+GET /v1/services/baremetal/{id}/activity
+```
+
+This returns a chronological log of events like deployments, power actions, and configuration changes.

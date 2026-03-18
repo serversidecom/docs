@@ -1,0 +1,328 @@
+---
+title: "Managing IP Addresses"
+description: "Reserve, assign, release, and configure reverse DNS for IPv4 and IPv6 addresses."
+---
+
+IP addresses are managed within your virtual network prefixes. Each virtual network has IPv4 and/or IPv6 prefixes from which you can reserve and assign addresses.
+
+## IPv4
+
+### View a prefix
+
+See available and assigned addresses in a prefix:
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/networking/spn/{id}/prefixes/v4/{childPrefixId} \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v4/{child_prefix_id}",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+prefix = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v4/${childPrefixId}`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const prefix = await response.json();
+```
+</CodeGroup>
+
+### Reserve addresses
+
+Reserve one or more addresses from the prefix pool:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn/{id}/prefixes/v4/{childPrefixId}/reserve/addresses \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "count": 1
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v4/{child_prefix_id}/reserve/addresses",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"count": 1}
+)
+addresses = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v4/${childPrefixId}/reserve/addresses`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ count: 1 })
+  }
+);
+const addresses = await response.json();
+```
+</CodeGroup>
+
+### Assign to a service
+
+Assign a reserved address to a bare metal server:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn/{id}/prefixes/v4/{childPrefixId}/addresses/assign/service \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "address": "10.0.0.5",
+    "service_id": "service-uuid"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v4/{child_prefix_id}/addresses/assign/service",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={
+        "address": "10.0.0.5",
+        "service_id": "service-uuid"
+    }
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v4/${childPrefixId}/addresses/assign/service`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      address: "10.0.0.5",
+      service_id: "service-uuid"
+    })
+  }
+);
+```
+</CodeGroup>
+
+### Release an address
+
+Return an address to the pool:
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/networking/spn/{id}/prefixes/v4/{childPrefixId}/addresses/{address}/release \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v4/{child_prefix_id}/addresses/{address}/release",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v4/${childPrefixId}/addresses/${address}/release`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+### Reverse DNS
+
+Set a PTR record for an IP address:
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn/{id}/prefixes/v4/{childPrefixId}/addresses/{address}/rdns \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "hostname": "mail.example.com"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v4/{child_prefix_id}/addresses/{address}/rdns",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"hostname": "mail.example.com"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v4/${childPrefixId}/addresses/${address}/rdns`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ hostname: "mail.example.com" })
+  }
+);
+```
+</CodeGroup>
+
+Delete a PTR record:
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/networking/spn/{id}/prefixes/v4/{childPrefixId}/addresses/{address}/rdns \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v4/{child_prefix_id}/addresses/{address}/rdns",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v4/${childPrefixId}/addresses/${address}/rdns`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+## IPv6
+
+### Reserve a prefix
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn/{id}/prefixes/v6/{childPrefixId}/reserve \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v6/{child_prefix_id}/reserve",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v6/${childPrefixId}/reserve`,
+  {
+    method: "POST",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+### Assign to a service
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.serverside.com/v1/networking/spn/{id}/prefixes/v6/{childPrefixId}/assign/service \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "service_id": "service-uuid"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v6/{child_prefix_id}/assign/service",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"service_id": "service-uuid"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v6/${childPrefixId}/assign/service`,
+  {
+    method: "POST",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ service_id: "service-uuid" })
+  }
+);
+```
+</CodeGroup>
+
+### Release
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/networking/spn/{id}/prefixes/v6/{childPrefixId}/release \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/networking/spn/{network_id}/prefixes/v6/{child_prefix_id}/release",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/networking/spn/${networkId}/prefixes/v6/${childPrefixId}/release`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>

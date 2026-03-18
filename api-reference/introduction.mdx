@@ -1,33 +1,43 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: "API Reference"
+description: "Complete reference for the Serverside.com REST API."
 ---
 
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
+The Serverside.com API lets you programmatically manage bare metal servers, networking, and billing.
 
-## Welcome
+## Base URL
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
-
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
+```
+https://api.serverside.com
+```
 
 ## Authentication
 
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
+All endpoints require an API key passed in the `X-API-KEY` header. See the [Authentication](/authentication) guide for details.
 
-```json
-"security": [
-  {
-    "bearerAuth": []
-  }
-]
+```bash
+curl -H "X-API-KEY: your-api-key-here" https://api.serverside.com/v1/services/baremetal
 ```
+
+## Response Format
+
+All responses use a standard envelope. See [API Conventions](/api-conventions) for details on pagination, error codes, and response structure.
+
+## Endpoint Groups
+
+| Group | Description |
+|-------|-------------|
+| [Bare Metal](/api-reference/baremetal/list) | Deploy and manage dedicated servers |
+| [Power](/api-reference/baremetal-power/get-power-status) | Server power actions and monitoring |
+| [Operations](/api-reference/baremetal-operations/list-images) | OS deployment and images |
+| [Remote Access](/api-reference/baremetal-remote-access/create-kvm) | KVM console and virtual media |
+| [ISO](/api-reference/baremetal-iso/list) | Custom ISO management |
+| [iPXE](/api-reference/baremetal-ipxe/get) | iPXE boot scripts |
+| [Orders](/api-reference/orders/list) | Place and track orders |
+| [Subscriptions](/api-reference/subscriptions/list) | Manage active subscriptions |
+| [Invoices](/api-reference/invoices/list) | View and pay invoices |
+| [Plans](/api-reference/plans/list-baremetal) | Browse available plans |
+| [Virtual Networks](/api-reference/spns/list) | Private networking across datacenters |
+| [Firewalls](/api-reference/firewalls/list-groups) | Firewall groups and rules |
+| [IPv4](/api-reference/ipv4/get-prefix) | IPv4 address management |
+| [IPv6](/api-reference/ipv6/reserve) | IPv6 address management |

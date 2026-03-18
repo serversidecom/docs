@@ -1,0 +1,105 @@
+---
+title: "Custom iPXE Scripts"
+description: "Configure iPXE boot scripts for network-based OS installations on your servers."
+---
+
+Set a custom iPXE script to control how your server boots over the network. This is useful for automated OS installations, PXE boot environments, and custom provisioning workflows.
+
+## Get Current iPXE Script
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://api.serverside.com/v1/services/baremetal/{id}/ipxe \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/ipxe",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+ipxe_config = response.json()
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/ipxe`,
+  { headers: { "X-API-KEY": "your-api-key-here" } }
+);
+const ipxeConfig = await response.json();
+```
+</CodeGroup>
+
+## Set or Update iPXE Script
+
+<CodeGroup>
+```bash cURL
+curl -X PUT https://api.serverside.com/v1/services/baremetal/{id}/ipxe \
+  -H "X-API-KEY: your-api-key-here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "script": "#!ipxe\ndhcp\nchain https://boot.example.com/menu.ipxe"
+  }'
+```
+
+```python Python
+import requests
+
+response = requests.put(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/ipxe",
+    headers={
+        "X-API-KEY": "your-api-key-here",
+        "Content-Type": "application/json"
+    },
+    json={"script": "#!ipxe\ndhcp\nchain https://boot.example.com/menu.ipxe"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/ipxe`,
+  {
+    method: "PUT",
+    headers: {
+      "X-API-KEY": "your-api-key-here",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      script: "#!ipxe\ndhcp\nchain https://boot.example.com/menu.ipxe"
+    })
+  }
+);
+```
+</CodeGroup>
+
+## Remove iPXE Script
+
+<CodeGroup>
+```bash cURL
+curl -X DELETE https://api.serverside.com/v1/services/baremetal/{id}/ipxe \
+  -H "X-API-KEY: your-api-key-here"
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    f"https://api.serverside.com/v1/services/baremetal/{service_id}/ipxe",
+    headers={"X-API-KEY": "your-api-key-here"}
+)
+```
+
+```javascript Node.js
+const response = await fetch(
+  `https://api.serverside.com/v1/services/baremetal/${serviceId}/ipxe`,
+  {
+    method: "DELETE",
+    headers: { "X-API-KEY": "your-api-key-here" }
+  }
+);
+```
+</CodeGroup>
+
+After setting an iPXE script, reboot the server to boot from it. The server will execute your script on the next network boot.
